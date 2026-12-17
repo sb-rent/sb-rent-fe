@@ -3,6 +3,7 @@ import { AppLayout } from '@/components/layout/AppLayout'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
 import { HomePage } from '@/pages/HomePage'
 import { PropertiesPage } from '@/pages/PropertiesPage'
+import { PropertyPage } from '@/pages/PropertyPage'
 import { AdminHomePage } from '@/pages/admin/AdminHomePage'
 import { AdminPropertiesPage } from '@/pages/admin/AdminPropertiesPage'
 import { AdminPropertyTypesPage } from '@/pages/admin/AdminPropertyTypesPage'
@@ -20,6 +21,7 @@ function App() {
           <Route element={<AppLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/apartments" element={<PropertiesPage />} />
+            <Route path="/apartments/:id" element={<PropertyPage />} />
             <Route path="/admin" element={<AdminHomePage />} />
             <Route path="/admin/properties" element={<AdminPropertiesPage />} />
             <Route path="/admin/properties/new" element={<CreatePropertyPage />} />

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import {
   formatPropertyDate,
   formatPropertyPrice,
@@ -23,6 +24,7 @@ export function PropertyListItem({ property }: PropertyListItemProps) {
   const { locale, t } = useLanguage()
 
   return (
+    <Link to={`/apartments/${property.id}`} className="property-card-link">
     <article className="property-card">
       <img
         className="property-photo"
@@ -77,5 +79,6 @@ export function PropertyListItem({ property }: PropertyListItemProps) {
         </div>
       </div>
     </article>
+    </Link>
   )
 }
