@@ -1,5 +1,14 @@
-import { apiPostFormData } from '@/api/client'
+import { apiGet, apiPostFormData } from '@/api/client'
 import type { MediaResponse, UploadPhotoOptions } from '@/types/media'
+
+export function listPropertyPhotos(propertyId: string) {
+  return apiGet<MediaResponse[]>(`/api/media/property/${propertyId}/photos`)
+}
+
+export function propertyPhotoUrl(photos: MediaResponse[]) {
+  const cover = photos.find((photo) => photo.isCover) ?? photos[0]
+  return cover?.url
+}
 
 export function uploadPropertyPhoto(
   propertyId: string,
