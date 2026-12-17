@@ -4,3 +4,5 @@ dist
 .agents
 openspec
 *.md
+.env
+.env.*
